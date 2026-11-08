@@ -5,4 +5,4 @@ extends Node2D
 @onready var pgrid = $GridS
 
 func _ready():
-	pass
+	pgrid.generate_grid()
