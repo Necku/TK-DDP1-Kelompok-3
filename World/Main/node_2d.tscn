@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://gwjwx1fpsnn3"]
 
-[node name="Node2D" type="Node2D" unique_id=88147840]
+[ext_resource type="Script" uid="uid://dgfmqrv0lslug" path="res://World/Main/main.gd" id="1_66n57"]
+[ext_resource type="Script" uid="uid://c2euyvc2fn56p" path="res://World/Main/grid.gd" id="2_ykugl"]
 
-[node name="TileMap" type="TileMap" parent="." unique_id=1070147707]
-format = 2
+[node name="Main" type="Node2D" unique_id=88147840]
+script = ExtResource("1_66n57")
+
+[node name="GridS" type="Node2D" parent="." unique_id=2119849301]
+script = ExtResource("2_ykugl")
