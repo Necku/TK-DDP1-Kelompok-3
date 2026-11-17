@@ -3,7 +3,7 @@ extends Node2D
 
 @export var width: int = 12
 @export var height: int = 12
-@export var cell_size: int = 128
+@export var cell_size: int = 64
 
 #region Debug stuff (temporary, for reference)
 @export var show_debug: bool = true
