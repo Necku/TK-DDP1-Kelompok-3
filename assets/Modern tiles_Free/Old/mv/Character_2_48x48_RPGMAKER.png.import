@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dis37sm0ykc60"
-path="res://.godot/imported/Character_2_48x48_RPGMAKER.png-829dc8ffe1c94b9f534ee89ab15d0f91.ctex"
+path="res://.godot/imported/Character_2_48x48_RPGMAKER.png-4ce88401ff222e5652ef6dbe69a10009.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Modern tiles_Free/Old/mv/Character_2_48x48_RPGMAKER.png"
-dest_files=["res://.godot/imported/Character_2_48x48_RPGMAKER.png-829dc8ffe1c94b9f534ee89ab15d0f91.ctex"]
+source_file="res://Assets/Modern tiles_Free/Old/mv/Character_2_48x48_RPGMAKER.png"
+dest_files=["res://.godot/imported/Character_2_48x48_RPGMAKER.png-4ce88401ff222e5652ef6dbe69a10009.ctex"]
 
 [params]
 

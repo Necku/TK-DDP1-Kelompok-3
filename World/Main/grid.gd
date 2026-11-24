@@ -48,11 +48,11 @@ func generate_grid():
 		for y in height:
 			pgrid[Vector2i(x, y)] = null
 			
-			#region continuation for the debug (test) stuff
-			var cell := Vector2i(x, y)
-			if show_debug:
-				create_debug_cell(cell)
-			#endregion
+			##region continuation for the debug (test) stuff
+			#var cell := Vector2i(x, y)
+			#if show_debug:
+				#create_debug_cell(cell)
+			##endregion
 
 # Translates the mouse's location into a grid coordinate
 func get_cell_at(pos: Vector2) -> Vector2i:

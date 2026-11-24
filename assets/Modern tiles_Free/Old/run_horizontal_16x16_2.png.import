@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dppuv0xw1hewu"
-path="res://.godot/imported/run_horizontal_16x16_2.png-6742b0c204fa7e4138613d604abc267a.ctex"
+path="res://.godot/imported/run_horizontal_16x16_2.png-fd57040032520dd27b4a920bb8e7a903.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Modern tiles_Free/Old/run_horizontal_16x16_2.png"
-dest_files=["res://.godot/imported/run_horizontal_16x16_2.png-6742b0c204fa7e4138613d604abc267a.ctex"]
+source_file="res://Assets/Modern tiles_Free/Old/run_horizontal_16x16_2.png"
+dest_files=["res://.godot/imported/run_horizontal_16x16_2.png-fd57040032520dd27b4a920bb8e7a903.ctex"]
 
 [params]
 

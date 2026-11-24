@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dth3yeqmco51n"
-path="res://.godot/imported/free_overview.png-27416f7a103d4f1b6be7c5284b668b7a.ctex"
+path="res://.godot/imported/free_overview.png-e7e39be205acf7fe25a5a3dbe1741301.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Modern tiles_Free/free_overview.png"
-dest_files=["res://.godot/imported/free_overview.png-27416f7a103d4f1b6be7c5284b668b7a.ctex"]
+source_file="res://Assets/Modern tiles_Free/free_overview.png"
+dest_files=["res://.godot/imported/free_overview.png-e7e39be205acf7fe25a5a3dbe1741301.ctex"]
 
 [params]
 

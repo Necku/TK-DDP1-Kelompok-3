@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bjva0gl4qnxf4"
-path="res://.godot/imported/Room_Builder_free_16x16.png-fc696f20d1a9edbe7fee8538ead15eb2.ctex"
+uid="uid://dls4s87c2ajhq"
+path="res://.godot/imported/Alex_16x16.png-6238218f17ef69c6704cbe127c807e6c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://World/Interiors_free/16x16/Room_Builder_free_16x16.png"
-dest_files=["res://.godot/imported/Room_Builder_free_16x16.png-fc696f20d1a9edbe7fee8538ead15eb2.ctex"]
+source_file="res://Characters/Main character/Alex_16x16.png"
+dest_files=["res://.godot/imported/Alex_16x16.png-6238218f17ef69c6704cbe127c807e6c.ctex"]
 
 [params]
 
