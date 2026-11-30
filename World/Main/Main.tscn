@@ -8,5 +8,6 @@
 script = ExtResource("1_l0pk2")
 
 [node name="Test" parent="." unique_id=735765866 instance=ExtResource("2_axnge")]
+position = Vector2(0, -4)
 
 [node name="Char" parent="." unique_id=2128706093 instance=ExtResource("4_t770s")]
