@@ -12,9 +12,7 @@ func player_movement(_delta):
 	var dir = Input.get_vector("ml", "mr", "mu", "md")
 	if dir:
 		velocity = dir * sped
-
 		if abs(dir.x) > abs(dir.y):
-
 			anim.play("walk_right" if dir.x > 0 else "walk_left")
 		else:
 			anim.play("walk_down" if dir.y > 0 else "walk_up")

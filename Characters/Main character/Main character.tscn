@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://ctb1qj5itq22o" path="res://Characters/Main character/char.gd" id="1_bd725"]
 [ext_resource type="Texture2D" uid="uid://dls4s87c2ajhq" path="res://Characters/Main character/Alex_16x16.png" id="2_81gbm"]
+[ext_resource type="PackedScene" path="res://UI/Test/open_button.tscn" id="3_o0wap"]
+[ext_resource type="PackedScene" uid="uid://bgnh0n62yg2qi" path="res://UI/Test/skills_menu.tscn" id="4_30c71"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_u0on4"]
 radius = 7.0
@@ -405,3 +407,13 @@ position = Vector2(-1.1045711e-13, 2.3164534e-07)
 scale = Vector2(0.69399357, 0.69399357)
 zoom = Vector2(4.5, 4.5)
 position_smoothing_speed = 3.0
+
+[node name="OpenButton" parent="." unique_id=1872199919 instance=ExtResource("3_o0wap")]
+offset_left = -124.999985
+offset_top = 43.0
+offset_right = -14.999985
+offset_bottom = 101.0
+scale = Vector2(0.425, 0.425)
+
+[node name="SkillsMenu" parent="." unique_id=1568159399 instance=ExtResource("4_30c71")]
+scale = Vector2(0.215, 0.215)

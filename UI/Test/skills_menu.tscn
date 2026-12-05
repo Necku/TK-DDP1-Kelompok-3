@@ -1,0 +1,201 @@
+[gd_scene format=3 uid="uid://bgnh0n62yg2qi"]
+
+[ext_resource type="Script" uid="uid://cani0y3mj1ldw" path="res://UI/Test/skills_menu.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://1lmpj128ap1b" path="res://UI/Test/panel.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://ck2tlq3uh4q8y" path="res://UI/Test/tab.png" id="3"]
+[ext_resource type="PackedScene" path="res://ui/Test/skill_row.tscn" id="4"]
+
+[node name="SkillsMenu" type="Control" unique_id=1568159399]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=661370625]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -6
+
+[node name="TabsMargin" type="MarginContainer" parent="VBox" unique_id=1896449868]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+
+[node name="Tabs" type="HBoxContainer" parent="VBox/TabsMargin" unique_id=1432188390]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Tab1" type="NinePatchRect" parent="VBox/TabsMargin/Tabs" unique_id=447621100]
+custom_minimum_size = Vector2(110, 44)
+layout_mode = 2
+size_flags_vertical = 8
+texture = ExtResource("3")
+patch_margin_left = 15
+patch_margin_top = 15
+patch_margin_right = 15
+patch_margin_bottom = 15
+
+[node name="Label" type="Label" parent="VBox/TabsMargin/Tabs/Tab1" unique_id=866835129]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 18
+text = "Skills"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tab2" type="NinePatchRect" parent="VBox/TabsMargin/Tabs" unique_id=1585444675]
+custom_minimum_size = Vector2(110, 44)
+layout_mode = 2
+size_flags_vertical = 8
+texture = ExtResource("3")
+patch_margin_left = 15
+patch_margin_top = 15
+patch_margin_right = 15
+patch_margin_bottom = 15
+
+[node name="Label" type="Label" parent="VBox/TabsMargin/Tabs/Tab2" unique_id=1963022848]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 18
+text = "Inventory"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tab3" type="NinePatchRect" parent="VBox/TabsMargin/Tabs" unique_id=1751974392]
+custom_minimum_size = Vector2(110, 44)
+layout_mode = 2
+size_flags_vertical = 8
+texture = ExtResource("3")
+patch_margin_left = 15
+patch_margin_top = 15
+patch_margin_right = 15
+patch_margin_bottom = 15
+
+[node name="Label" type="Label" parent="VBox/TabsMargin/Tabs/Tab3" unique_id=1447679639]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 18
+text = "Social"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tab4" type="NinePatchRect" parent="VBox/TabsMargin/Tabs" unique_id=1050199565]
+custom_minimum_size = Vector2(110, 44)
+layout_mode = 2
+size_flags_vertical = 8
+texture = ExtResource("3")
+patch_margin_left = 15
+patch_margin_top = 15
+patch_margin_right = 15
+patch_margin_bottom = 15
+
+[node name="Label" type="Label" parent="VBox/TabsMargin/Tabs/Tab4" unique_id=596649481]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 18
+text = "Map"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tab5" type="NinePatchRect" parent="VBox/TabsMargin/Tabs" unique_id=229567109]
+custom_minimum_size = Vector2(110, 44)
+layout_mode = 2
+size_flags_vertical = 8
+texture = ExtResource("3")
+patch_margin_left = 15
+patch_margin_top = 15
+patch_margin_right = 15
+patch_margin_bottom = 15
+
+[node name="Label" type="Label" parent="VBox/TabsMargin/Tabs/Tab5" unique_id=870499050]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 18
+text = "Options"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="NinePatchRect" parent="VBox" unique_id=366874471]
+custom_minimum_size = Vector2(760, 400)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("2")
+patch_margin_left = 15
+patch_margin_top = 15
+patch_margin_right = 15
+patch_margin_bottom = 15
+
+[node name="Margin" type="MarginContainer" parent="VBox/Panel" unique_id=267903820]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 45
+theme_override_constants/margin_top = 45
+theme_override_constants/margin_right = 45
+theme_override_constants/margin_bottom = 45
+
+[node name="Rows" type="VBoxContainer" parent="VBox/Panel/Margin" unique_id=423894347]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Farming" parent="VBox/Panel/Margin/Rows" unique_id=1025282027 instance=ExtResource("4")]
+layout_mode = 2
+skill_name = "Farming"
+level = 10
+
+[node name="Mining" parent="VBox/Panel/Margin/Rows" unique_id=1912160877 instance=ExtResource("4")]
+layout_mode = 2
+skill_name = "Mining"
+level = 10
+
+[node name="Foraging" parent="VBox/Panel/Margin/Rows" unique_id=809758924 instance=ExtResource("4")]
+layout_mode = 2
+skill_name = "Foraging"
+level = 8
+
+[node name="Fishing" parent="VBox/Panel/Margin/Rows" unique_id=478418939 instance=ExtResource("4")]
+layout_mode = 2
+skill_name = "Fishing"
+level = 10
+
+[node name="Combat" parent="VBox/Panel/Margin/Rows" unique_id=1737666395 instance=ExtResource("4")]
+layout_mode = 2
+skill_name = "Combat"
+level = 9
