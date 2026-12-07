@@ -175,27 +175,30 @@ layout_mode = 2
 theme_override_constants/separation = 14
 alignment = 1
 
-[node name="Farming" parent="VBox/Panel/Margin/Rows" unique_id=1025282027 instance=ExtResource("4")]
+[node name="material1" parent="VBox/Panel/Margin/Rows" unique_id=1025282027 instance=ExtResource("4")]
 layout_mode = 2
 skill_name = "Farming"
 level = 10
 
-[node name="Mining" parent="VBox/Panel/Margin/Rows" unique_id=1912160877 instance=ExtResource("4")]
+[node name="material2" parent="VBox/Panel/Margin/Rows" unique_id=1912160877 instance=ExtResource("4")]
 layout_mode = 2
 skill_name = "Mining"
 level = 10
 
-[node name="Foraging" parent="VBox/Panel/Margin/Rows" unique_id=809758924 instance=ExtResource("4")]
+[node name="material3" parent="VBox/Panel/Margin/Rows" unique_id=809758924 instance=ExtResource("4")]
 layout_mode = 2
 skill_name = "Foraging"
 level = 8
 
-[node name="Fishing" parent="VBox/Panel/Margin/Rows" unique_id=478418939 instance=ExtResource("4")]
+[node name="material4" parent="VBox/Panel/Margin/Rows" unique_id=478418939 instance=ExtResource("4")]
 layout_mode = 2
 skill_name = "Fishing"
 level = 10
 
-[node name="Combat" parent="VBox/Panel/Margin/Rows" unique_id=1737666395 instance=ExtResource("4")]
+[node name="material5" parent="VBox/Panel/Margin/Rows" unique_id=1737666395 instance=ExtResource("4")]
 layout_mode = 2
 skill_name = "Combat"
 level = 9
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBox/Panel/Margin/Rows" unique_id=745567101]
+layout_mode = 2
