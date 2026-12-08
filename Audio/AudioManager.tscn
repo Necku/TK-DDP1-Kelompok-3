@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://vm24the6y6ql"]
+
+[ext_resource type="Script" uid="uid://d4fcyy6a0qjmt" path="res://Audio/audio_manager.gd" id="1_5m6nf"]
+[ext_resource type="AudioStream" uid="uid://dxnj4ca3n0coq" path="res://Audio/music/FreeMusicPack_v1 (2)/game_music.wav" id="2_5m6nf"]
+[ext_resource type="AudioStream" uid="uid://bks6ffjkgkgjv" path="res://Audio/music/FreeMusicPack_v1 (2)/menu_music.wav" id="3_nmk5h"]
+
+[node name="AudioManager" type="Node" unique_id=615666873]
+script = ExtResource("1_5m6nf")
+
+[node name="MenuMusic" type="AudioStreamPlayer" parent="." unique_id=1243309315]
+stream = ExtResource("3_nmk5h")
+bus = &"Music"
+
+[node name="GameMusic" type="AudioStreamPlayer" parent="." unique_id=1655473098]
+stream = ExtResource("2_5m6nf")
+bus = &"Music"

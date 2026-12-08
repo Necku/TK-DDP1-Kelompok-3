@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bl0n82mg2sjn7"
+path="res://.godot/imported/Rotating Witch.wav-0d8b7f84b194a02fc6bc966774d4ebd2.sample"
+
+[deps]
+
+source_file="res://Audio/music/FreeMusicPack_v1 (2)/Rotating Witch.wav"
+dest_files=["res://.godot/imported/Rotating Witch.wav-0d8b7f84b194a02fc6bc966774d4ebd2.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

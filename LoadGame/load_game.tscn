@@ -5,6 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://ctac5jycq73yj" path="res://Start/Pressed.png" id="3_v6on3"]
 [ext_resource type="Texture2D" uid="uid://1lmpj128ap1b" path="res://UI/Test/panel.png" id="4_048wh"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ag657"]
+bg_color = Color(0.13725491, 0.13725491, 0.11764706, 1)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_efvo4"]
 texture = ExtResource("2_tgqhm")
 
@@ -39,9 +42,13 @@ grow_vertical = 2
 script = ExtResource("1_ii1xw")
 
 [node name="Panel" type="Panel" parent="." unique_id=303287809]
-layout_mode = 0
-offset_right = 1153.0
-offset_bottom = 651.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ag657")
 
 [node name="Button" type="Button" parent="." unique_id=148445314]
 layout_mode = 0

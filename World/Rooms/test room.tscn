@@ -1,7 +1,8 @@
 [gd_scene format=4 uid="uid://dvi43ch0l06mj"]
 
-[ext_resource type="Texture2D" uid="uid://nfgftja6kotn" path="res://Assets/Modern tiles_Free/Interiors_free/16x16/Interiors_free_16x16.png" id="2_lyo3w"]
-[ext_resource type="Texture2D" uid="uid://bdcbdt2ta4ves" path="res://Assets/Modern tiles_Free/Interiors_free/16x16/Room_Builder_free_16x16.png" id="3_4gid3"]
+[ext_resource type="Script" uid="uid://bp2hwcsskblxj" path="res://World/Rooms/test_room.gd" id="1_26xh5"]
+[ext_resource type="Texture2D" uid="uid://nfgftja6kotn" path="res://assets/Modern tiles_Free/Interiors_free/16x16/Interiors_free_16x16.png" id="2_lyo3w"]
+[ext_resource type="Texture2D" uid="uid://bdcbdt2ta4ves" path="res://assets/Modern tiles_Free/Interiors_free/16x16/Room_Builder_free_16x16.png" id="3_4gid3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lyo3w"]
 texture = ExtResource("2_lyo3w")
@@ -2917,6 +2918,7 @@ sources/3 = SubResource("TileSetAtlasSource_k43rb")
 sources/4 = SubResource("TileSetAtlasSource_26xh5")
 
 [node name="Test" type="Node2D" unique_id=735765866]
+script = ExtResource("1_26xh5")
 
 [node name="TileMap" type="TileMap" parent="." unique_id=87675826]
 tile_set = SubResource("TileSet_akhts")

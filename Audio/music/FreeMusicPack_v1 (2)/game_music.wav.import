@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dxnj4ca3n0coq"
+path="res://.godot/imported/game_music.wav-4797679c120b184c12b64892b08f8f75.sample"
+
+[deps]
+
+source_file="res://Audio/music/FreeMusicPack_v1 (2)/game_music.wav"
+dest_files=["res://.godot/imported/game_music.wav-4797679c120b184c12b64892b08f8f75.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

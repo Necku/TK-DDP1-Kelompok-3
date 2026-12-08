@@ -14,6 +14,15 @@ config/name="TK DDP1"
 run/main_scene="uid://gwjwx1fpsnn3"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
+[audio]
+
+buses/default_bus_layout="uid://btog7iu0h618b"
+
+[autoload]
+
+AudioManager="*uid://vm24the6y6ql"
+Global="*uid://c65lty0357qcq"
+
 [display]
 
 window/stretch/mode="canvas_items"
