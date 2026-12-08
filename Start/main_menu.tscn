@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://bqte8e2e2xtuf"]
+
+[ext_resource type="Texture2D" uid="uid://bi437efbkkasg" path="res://Start/Normal.png" id="1_7hiah"]
+[ext_resource type="Script" uid="uid://d0h5egjvychjx" path="res://Start/main_menu.gd" id="1_uaskn"]
+[ext_resource type="Texture2D" uid="uid://ctac5jycq73yj" path="res://Start/Pressed.png" id="2_pur01"]
+[ext_resource type="Texture2D" uid="uid://of6wupbhe8qc" path="res://Start/yg td hover.png" id="2_uaskn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7hiah"]
+bg_color = Color(0.13863114, 0.13680935, 0.1178123, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4cjgb"]
+texture = ExtResource("1_7hiah")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7hiah"]
+texture = ExtResource("2_uaskn")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vwavr"]
+texture = ExtResource("2_pur01")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pur01"]
+texture = ExtResource("2_uaskn")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6dt5b"]
+texture = ExtResource("2_pur01")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u8yfk"]
+texture = ExtResource("2_uaskn")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jhi7m"]
+texture = ExtResource("2_pur01")
+
+[node name="MainMenu" type="Control" unique_id=1091012092]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uaskn")
+
+[node name="Panel" type="Panel" parent="." unique_id=728689780]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7hiah")
+
+[node name="Label" type="Label" parent="." unique_id=158189668]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.503
+anchor_top = 0.272
+anchor_right = 0.503
+anchor_bottom = 0.272
+offset_left = -59.456055
+offset_top = -64.25601
+offset_right = 60.543945
+offset_bottom = 4.743988
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "Pacil"
+
+[node name="Start" type="Button" parent="." unique_id=810585738]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.24700001
+anchor_right = 0.5
+anchor_bottom = 0.24700001
+offset_left = -136.0
+offset_top = 47.944
+offset_right = 136.03198
+offset_bottom = 143.944
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_4cjgb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7hiah")
+theme_override_styles/hover = SubResource("StyleBoxTexture_vwavr")
+
+[node name="Label" type="Label" parent="Start" unique_id=1409983719]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -19.0
+offset_top = -15.5
+offset_right = 19.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.3372549, 0.14117648, 0.03137255, 1)
+theme_override_font_sizes/font_size = 30
+text = "Start"
+
+[node name="Options" type="Button" parent="." unique_id=1999479329]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.34
+anchor_bottom = 0.272
+offset_left = 440.0
+offset_top = 320.0
+offset_right = 320.32
+offset_bottom = 239.74399
+theme_override_styles/normal = SubResource("StyleBoxTexture_4cjgb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pur01")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6dt5b")
+
+[node name="Label2" type="Label" parent="Options" unique_id=1951833651]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -35.0
+offset_top = -24.0
+offset_right = 36.0
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.3372549, 0.14117648, 0.03137255, 1)
+theme_override_font_sizes/font_size = 30
+text = "Options"
+
+[node name="Exit" type="Button" parent="." unique_id=770660948]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.34
+anchor_bottom = 0.272
+offset_left = 440.0
+offset_top = 432.0
+offset_right = 320.32
+offset_bottom = 351.744
+theme_override_styles/normal = SubResource("StyleBoxTexture_4cjgb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_u8yfk")
+theme_override_styles/hover = SubResource("StyleBoxTexture_jhi7m")
+
+[node name="Label3" type="Label" parent="Exit" unique_id=877936717]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -29.5
+offset_top = -21.0
+offset_right = 29.5
+offset_bottom = 21.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.3372549, 0.14117648, 0.03137255, 1)
+theme_override_font_sizes/font_size = 30
+text = "Exit"
+
+[connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]
