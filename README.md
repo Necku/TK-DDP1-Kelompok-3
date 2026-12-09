@@ -1,4 +1,4 @@
-# TK DDP1 — Pacil
+# TK DDP1 Kelompok 3 - Pacil Life Simulator
 
 ## Startup flow
 1. Main Menu → Start.
