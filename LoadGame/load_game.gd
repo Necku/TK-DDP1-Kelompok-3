@@ -7,9 +7,13 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
 
 func _on_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Start/main_menu.tscn") # Replace with function body.
+
+
+func _on_button_2_pressed() -> void:
+	get_tree().change_scene_to_file("res://CreateWorld/create_world.tscn") # Replace with function body.

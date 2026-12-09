@@ -1,5 +1,12 @@
 extends CharacterBody2D
 
+const CHARACTERS = [
+	preload("res://CreateWorld/Alex.tres"),
+	preload("res://CreateWorld/Amelia.tres"),
+	preload("res://CreateWorld/Adam.tres"),
+	preload("res://CreateWorld/Bob.tres")
+]
+
 @onready var anim = $AnimatedSprite2D
 
 const sped = 100
@@ -21,6 +28,10 @@ func player_movement(_delta):
 		velocity = Vector2.ZERO
 		anim.stop()
 	move_and_slide()
+
+func _ready():
+	anim.sprite_frames = CHARACTERS[Global.selected_character]
+	anim.play("idle_down")
 
 func player():
 	pass
