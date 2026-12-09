@@ -29,4 +29,3 @@
 - Status/progress information is combined in one panel rather than separate tabs, and the calendar is currently a text schedule/deadline view rather than a visual calendar.
 - The in-game Options scene is accessible from Status and returns to gameplay, but the complete tabbed Status/Progress/Options redesign is not finished.
 - Weekend-before-exam warnings and a dedicated save-slot picker on the Save action remain to be added.
-- Godot is not installed in this environment, so I could not run the project or validate GDScript with the Godot parser. Please open the project in Godot 4.7 and check the Output panel before treating this build as final.
