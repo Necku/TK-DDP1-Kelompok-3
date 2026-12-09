@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://UI/Test/mood_section.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://UI/Test/calendar_section.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://UI/Test/data_section.tscn" id="3"]
+[ext_resource type="Script" path="res://UI/Test/page_refresh.gd" id="4"]
+
+[node name="StatusPage" type="ScrollContainer"]
+horizontal_scroll_mode = 0
+script = ExtResource("4")
+
+[node name="Content" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="Left" type="VBoxContainer" parent="Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="MoodSection" parent="Content/Left" instance=ExtResource("1")]
+layout_mode = 2
+
+[node name="Knowledge" parent="Content/Left" instance=ExtResource("3")]
+layout_mode = 2
+kind = "knowledge"
+title = "Knowledge Points"
+
+[node name="Right" type="VBoxContainer" parent="Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="CalendarSection" parent="Content/Right" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Quizzes" parent="Content/Right" instance=ExtResource("3")]
+layout_mode = 2
+kind = "quizzes"
+title = "Upcoming Quizzes"
+
+[node name="Deadlines" parent="Content/Right" instance=ExtResource("3")]
+layout_mode = 2
+kind = "deadlines"
+title = "Deadlines"

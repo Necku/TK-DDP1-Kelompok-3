@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://b3tixh2u4knyj" path="res://ui/Test/open_button.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://ck2tlq3uh4q8y" path="res://UI/Test/temp_as/tab.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://de6vxfd2hw4su" path="res://UI/Test/temp_as/tab_active.png" id="3"]
+
+[sub_resource type="StyleBoxTexture" id="normal"]
+texture = ExtResource("2")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+
+[sub_resource type="StyleBoxTexture" id="hover"]
+texture = ExtResource("3")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+
+[sub_resource type="StyleBoxTexture" id="pressed"]
+texture = ExtResource("3")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+modulate_color = Color(0.85, 0.85, 0.85, 1)
+
+[sub_resource type="StyleBoxEmpty" id="focus"]
+
+[node name="OpenButton" type="Button"]
+custom_minimum_size = Vector2(110, 48)
+texture_filter = 1
+theme_override_colors/font_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_colors/font_pressed_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_colors/font_hover_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_colors/font_focus_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("normal")
+theme_override_styles/hover = SubResource("hover")
+theme_override_styles/pressed = SubResource("pressed")
+theme_override_styles/focus = SubResource("focus")
+text = "Open"
+script = ExtResource("1")

@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://UI/Test/plate.png" id="1"]
+[ext_resource type="Script" path="res://UI/Test/section_header.gd" id="2"]
+
+[sub_resource type="StyleBoxTexture" id="sb_plate"]
+texture = ExtResource("1")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+content_margin_left = 14.0
+content_margin_right = 14.0
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+
+[node name="SectionHeader" type="HBoxContainer"]
+theme_override_constants/separation = 8
+script = ExtResource("2")
+
+[node name="Plate" type="PanelContainer" parent="."]
+layout_mode = 2
+theme_override_styles/panel = SubResource("sb_plate")
+
+[node name="Label" type="Label" parent="Plate"]
+theme_override_colors/font_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 20
+text = "Section"
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="Line" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+color = Color(0.78, 0.42, 0.12, 1)

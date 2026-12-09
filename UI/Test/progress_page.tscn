@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://UI/Test/gpa_section.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://UI/Test/study_section.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://UI/Test/data_section.tscn" id="3"]
+[ext_resource type="Texture2D" path="res://UI/Test/tab.png" id="4"]
+[ext_resource type="Texture2D" path="res://UI/Test/tab_active.png" id="5"]
+[ext_resource type="Script" path="res://UI/Test/progress_page.gd" id="6"]
+
+[sub_resource type="StyleBoxTexture" id="sb_n"]
+texture = ExtResource("4")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+
+[sub_resource type="StyleBoxTexture" id="sb_h"]
+texture = ExtResource("5")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+
+[sub_resource type="StyleBoxTexture" id="sb_p"]
+texture = ExtResource("5")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+
+[sub_resource type="StyleBoxEmpty" id="sb_f"]
+
+[node name="ProgressPage" type="HBoxContainer"]
+theme_override_constants/separation = 20
+script = ExtResource("6")
+
+[node name="Left" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="Grades" parent="Left" instance=ExtResource("3")]
+layout_mode = 2
+kind = "grades"
+title = "Academic Grades"
+
+[node name="StudySection" parent="Left" instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Right" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="TopRow" type="HBoxContainer" parent="Right"]
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="Right/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="CompareButton" type="Button" parent="Right/TopRow"]
+custom_minimum_size = Vector2(280, 42)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_colors/font_pressed_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_colors/font_hover_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_colors/font_focus_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("sb_n")
+theme_override_styles/hover = SubResource("sb_h")
+theme_override_styles/pressed = SubResource("sb_p")
+theme_override_styles/hover_pressed = SubResource("sb_p")
+theme_override_styles/focus = SubResource("sb_f")
+text = "Compare with your status"
+
+[node name="GpaSection" parent="Right" instance=ExtResource("1")]
+layout_mode = 2
+
+[node name="Results" parent="Right" instance=ExtResource("3")]
+layout_mode = 2
+kind = "results"
+title = "Recent Results"

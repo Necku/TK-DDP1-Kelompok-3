@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://UI/Test/section_header.tscn" id="1"]
+[ext_resource type="Texture2D" path="res://UI/Test/tab.png" id="2"]
+[ext_resource type="Texture2D" path="res://UI/Test/tab_active.png" id="3"]
+[ext_resource type="Script" path="res://UI/Test/calendar_section.gd" id="4"]
+
+[sub_resource type="StyleBoxTexture" id="sb_n"]
+texture = ExtResource("2")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+
+[sub_resource type="StyleBoxTexture" id="sb_h"]
+texture = ExtResource("3")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+
+[sub_resource type="StyleBoxTexture" id="sb_p"]
+texture = ExtResource("3")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+
+[sub_resource type="StyleBoxEmpty" id="sb_f"]
+
+[node name="CalendarSection" type="VBoxContainer"]
+theme_override_constants/separation = 6
+script = ExtResource("4")
+
+[node name="Header" parent="." instance=ExtResource("1")]
+layout_mode = 2
+title = "Calendar"
+
+[node name="NavRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PrevButton" type="Button" parent="NavRow"]
+custom_minimum_size = Vector2(44, 36)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_colors/font_pressed_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_colors/font_hover_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_colors/font_focus_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("sb_n")
+theme_override_styles/hover = SubResource("sb_h")
+theme_override_styles/pressed = SubResource("sb_p")
+theme_override_styles/hover_pressed = SubResource("sb_p")
+theme_override_styles/focus = SubResource("sb_f")
+text = "<"
+
+[node name="DateLabel" type="Label" parent="NavRow"]
+theme_override_colors/font_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 20
+text = "Mon, Jun 16"
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NextButton" type="Button" parent="NavRow"]
+custom_minimum_size = Vector2(44, 36)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_colors/font_pressed_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_colors/font_hover_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_colors/font_focus_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("sb_n")
+theme_override_styles/hover = SubResource("sb_h")
+theme_override_styles/pressed = SubResource("sb_p")
+theme_override_styles/hover_pressed = SubResource("sb_p")
+theme_override_styles/focus = SubResource("sb_f")
+text = ">"
+
+[node name="Events" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Legend" type="HBoxContainer" parent="."]
+layout_mode = 2

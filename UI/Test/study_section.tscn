@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://UI/Test/section_header.tscn" id="1"]
+[ext_resource type="Script" path="res://UI/Test/study_section.gd" id="2"]
+[ext_resource type="Script" path="res://UI/Test/study_chart.gd" id="3"]
+
+[node name="StudySection" type="VBoxContainer"]
+theme_override_constants/separation = 6
+script = ExtResource("2")
+
+[node name="TopRow" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" parent="TopRow" instance=ExtResource("1")]
+layout_mode = 2
+size_flags_horizontal = 3
+title = "Study Log"
+
+[node name="WeekLabel" type="Label" parent="TopRow"]
+theme_override_colors/font_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 18
+text = "This Week:  0h 00m"
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="Chart" type="Control" parent="."]
+custom_minimum_size = Vector2(0, 130)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+script = ExtResource("3")

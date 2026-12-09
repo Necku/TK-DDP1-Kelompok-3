@@ -1,16 +1,11 @@
 [gd_scene format=3 uid="uid://gwjwx1fpsnn3"]
 
 [ext_resource type="PackedScene" uid="uid://dvi43ch0l06mj" path="res://World/Rooms/test room.tscn" id="2_axnge"]
-[ext_resource type="PackedScene" uid="uid://bqte8e2e2xtuf" path="res://Start/main_menu.tscn" id="3_axnge"]
 [ext_resource type="PackedScene" uid="uid://c7uo6lxhdjfce" path="res://Characters/Main character/Main character.tscn" id="4_t770s"]
 
 [node name="Main" type="Node2D" unique_id=88147840]
 
-[node name="MainMenu" parent="." unique_id=1091012092 instance=ExtResource("3_axnge")]
-
 [node name="Test" parent="." unique_id=735765866 instance=ExtResource("2_axnge")]
-visible = false
 position = Vector2(0, -4)
 
 [node name="Char" parent="." unique_id=2128706093 instance=ExtResource("4_t770s")]
-visible = false

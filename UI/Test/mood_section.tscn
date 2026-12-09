@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://UI/Test/section_header.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://UI/Test/stat_bar.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://UI/Test/plate.png" id="3"]
+[ext_resource type="Script" path="res://UI/Test/mood_section.gd" id="4"]
+
+[sub_resource type="StyleBoxTexture" id="sb_plate"]
+texture = ExtResource("3")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+content_margin_left = 12.0
+content_margin_right = 12.0
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+
+[node name="MoodSection" type="VBoxContainer"]
+theme_override_constants/separation = 8
+script = ExtResource("4")
+
+[node name="Header" parent="." instance=ExtResource("1")]
+layout_mode = 2
+title = "Mood"
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Bar" parent="Row" instance=ExtResource("2")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+custom_minimum_size = Vector2(0, 28)
+value = 72.0
+max_value = 100.0
+fill_color = Color(0.3, 0.78, 0.2, 1)
+
+[node name="ValueLabel" type="Label" parent="Row"]
+theme_override_colors/font_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 20
+text = "72 / 100"
+layout_mode = 2
+custom_minimum_size = Vector2(96, 0)
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="NotePanel" type="PanelContainer" parent="."]
+layout_mode = 2
+theme_override_styles/panel = SubResource("sb_plate")
+
+[node name="NoteLabel" type="Label" parent="NotePanel"]
+theme_override_colors/font_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 18
+text = "Feeling pretty good today."
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
