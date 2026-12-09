@@ -9,18 +9,15 @@ extends HBoxContainer
 		_refresh()
 
 # Variables
-var playerName: String
-var unive: String
-var Major: String
-@export var player_name := playerName:
+@export var player_name : String = "":
 	set(v):
 		player_name = v
 		_refresh()
-@export var university := unive:
+@export var university : String= "":
 	set(v):
 		university = v
 		_refresh()
-@export var major := Major:
+@export var major : String = "":
 	set(v):
 		major = v
 		_refresh()
@@ -63,6 +60,12 @@ var Major: String
 		_refresh()
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+
+	player_name = Global.player_name
+	university = Global.university
+	major = Global.major
 	_refresh()
 
 func _refresh() -> void:
@@ -78,7 +81,7 @@ func _refresh() -> void:
 	$Right/TopRow/MoneyBox/MoneyMargin/MoneyRow/MoneyLabel.text = _commas(money)
 	var exp_bar := $Right/ExpRow/ExpBar
 	exp_bar.max_value = exp_to_next
-	exp_bar.value = current_exp
+	#exp_bar.value = current_exp
 	exp_bar.override_text = "%s / %s" % [_commas(current_exp), _commas(exp_to_next)]
 	$Right/StatusRows/Energy.value = energy
 	$Right/StatusRows/Hunger.value = hunger
