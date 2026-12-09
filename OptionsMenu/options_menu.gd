@@ -17,7 +17,11 @@ func _process(delta: float) -> void:
 
 
 func _on_back_pressed() -> void:
-	get_tree().change_scene_to_file("res://Start/main_menu.tscn")
+	if GameManager.return_to_gameplay:
+		GameManager.return_to_gameplay = false
+		get_tree().change_scene_to_file("res://World/Main/Main.tscn")
+	else:
+		get_tree().change_scene_to_file("res://Start/main_menu.tscn")
 	
 
 # Replace with function body.

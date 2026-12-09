@@ -63,9 +63,9 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 
-	player_name = Global.player_name
-	university = Global.university
-	major = Global.major
+	player_name = GameManager.character_name
+	university = GameManager.university
+	major = GameManager.major
 	_refresh()
 
 func _refresh() -> void:

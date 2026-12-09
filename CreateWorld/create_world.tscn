@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://cnt0u6xqnq5pp"]
 
 [ext_resource type="Script" uid="uid://brd10g8rihs8r" path="res://CreateWorld/create_world.gd" id="1_c3074"]
-[ext_resource type="Texture2D" uid="uid://1lmpj128ap1b" path="res://UI/Test/panel.png" id="1_uop0y"]
-[ext_resource type="Texture2D" uid="uid://cqfryd1155t1m" path="res://UI/Test/plate.png" id="2_fjsrn"]
+[ext_resource type="Texture2D" uid="uid://1lmpj128ap1b" path="res://UI/Assets/panel.png" id="1_uop0y"]
+[ext_resource type="Texture2D" uid="uid://cqfryd1155t1m" path="res://UI/Assets/plate.png" id="2_fjsrn"]
 [ext_resource type="Texture2D" uid="uid://ctac5jycq73yj" path="res://Start/Pressed.png" id="2_ox28j"]
 [ext_resource type="Texture2D" uid="uid://bi437efbkkasg" path="res://Start/Normal.png" id="2_rwsau"]
 

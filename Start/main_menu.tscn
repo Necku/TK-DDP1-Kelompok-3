@@ -4,8 +4,8 @@
 [ext_resource type="Script" uid="uid://d0h5egjvychjx" path="res://Start/main_menu.gd" id="1_uaskn"]
 [ext_resource type="Texture2D" uid="uid://ctac5jycq73yj" path="res://Start/Pressed.png" id="2_pur01"]
 [ext_resource type="Texture2D" uid="uid://of6wupbhe8qc" path="res://Start/yg td hover.png" id="2_uaskn"]
-[ext_resource type="Texture2D" uid="uid://nfgftja6kotn" path="res://Assets/Modern tiles_Free/Interiors_free/16x16/Interiors_free_16x16.png" id="2_vwavr"]
-[ext_resource type="Texture2D" uid="uid://bdcbdt2ta4ves" path="res://Assets/Modern tiles_Free/Interiors_free/16x16/Room_Builder_free_16x16.png" id="3_y7s3t"]
+[ext_resource type="Texture2D" uid="uid://nfgftja6kotn" path="res://assets/Modern tiles_Free/Interiors_free/16x16/Interiors_free_16x16.png" id="2_vwavr"]
+[ext_resource type="Texture2D" uid="uid://bdcbdt2ta4ves" path="res://assets/Modern tiles_Free/Interiors_free/16x16/Room_Builder_free_16x16.png" id="3_y7s3t"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7hiah"]
 bg_color = Color(0.13725491, 0.13725491, 0.11764706, 1)
