@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://c56jrj03eagva" path="res://LoadGame/load_game.gd" id="1_ii1xw"]
 [ext_resource type="Texture2D" uid="uid://bi437efbkkasg" path="res://Start/Normal.png" id="2_tgqhm"]
 [ext_resource type="Texture2D" uid="uid://ctac5jycq73yj" path="res://Start/Pressed.png" id="3_v6on3"]
-[ext_resource type="Texture2D" uid="uid://1lmpj128ap1b" path="res://UI/Test/panel.png" id="4_048wh"]
+[ext_resource type="Texture2D" uid="uid://1lmpj128ap1b" path="res://UI/Assets/panel.png" id="4_048wh"]
+
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ag657"]
 bg_color = Color(0.13725491, 0.13725491, 0.11764706, 1)

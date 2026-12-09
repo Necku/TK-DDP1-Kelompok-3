@@ -1,0 +1,290 @@
+[gd_scene format=3 uid="uid://bgnh0n62yg2qi"]
+
+[ext_resource type="Texture2D" uid="uid://ck2tlq3uh4q8y" path="res://UI/Assets/tab.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://1lmpj128ap1b" path="res://UI/Assets/panel.png" id="2"]
+[ext_resource type="PackedScene" path="res://UI/Menu/skill_row.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://bofyg0ggt5suu" path="res://UI/Menu/profile_page.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://bqogwf5fjlnfk" path="res://UI/Achievements/achievements_page.tscn" id="5"]
+[ext_resource type="Texture2D" uid="uid://de6vxfd2hw4su" path="res://UI/Assets/tab_active.png" id="6"]
+[ext_resource type="Script" uid="uid://cani0y3mj1ldw" path="res://UI/Menu/skills_menu.gd" id="7"]
+[ext_resource type="Texture2D" uid="uid://cit2bvb2pupu" path="res://UI/Assets/close_normal.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://c33d0qipqwfen" path="res://UI/Assets/close_pressed.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://86owltushkip" path="res://UI/Assets/close_hover.png" id="10"]
+
+[sub_resource type="StyleBoxTexture" id="sb_normal"]
+texture = ExtResource("1")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+
+[sub_resource type="StyleBoxTexture" id="sb_pressed"]
+texture = ExtResource("6")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+
+[sub_resource type="StyleBoxTexture" id="sb_hover"]
+texture = ExtResource("6")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
+
+[sub_resource type="StyleBoxEmpty" id="sb_focus"]
+
+[node name="SkillsMenu" type="Control" unique_id=255417072]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7")
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=1502741709]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -6
+
+[node name="TabsMargin" type="MarginContainer" parent="VBox" unique_id=1509729657]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_right = 24
+
+[node name="TabRow" type="HBoxContainer" parent="VBox/TabsMargin" unique_id=1535726551]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Tabs" type="HBoxContainer" parent="VBox/TabsMargin/TabRow" unique_id=1328259136]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Tab1" type="NinePatchRect" parent="VBox/TabsMargin/TabRow/Tabs" unique_id=485850630]
+custom_minimum_size = Vector2(110, 44)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+texture = ExtResource("1")
+patch_margin_left = 15
+patch_margin_top = 15
+patch_margin_right = 15
+patch_margin_bottom = 15
+
+[node name="Label" type="Label" parent="VBox/TabsMargin/TabRow/Tabs/Tab1" unique_id=392441724]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 18
+text = "Skills"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tab2" type="NinePatchRect" parent="VBox/TabsMargin/TabRow/Tabs" unique_id=424752812]
+custom_minimum_size = Vector2(110, 44)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+texture = ExtResource("1")
+patch_margin_left = 15
+patch_margin_top = 15
+patch_margin_right = 15
+patch_margin_bottom = 15
+
+[node name="Label" type="Label" parent="VBox/TabsMargin/TabRow/Tabs/Tab2" unique_id=682831753]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 18
+text = "Profile"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tab3" type="NinePatchRect" parent="VBox/TabsMargin/TabRow/Tabs" unique_id=1218126864]
+custom_minimum_size = Vector2(110, 44)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+texture = ExtResource("1")
+patch_margin_left = 15
+patch_margin_top = 15
+patch_margin_right = 15
+patch_margin_bottom = 15
+
+[node name="Label" type="Label" parent="VBox/TabsMargin/TabRow/Tabs/Tab3" unique_id=1517020166]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 18
+text = "Social"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tab4" type="NinePatchRect" parent="VBox/TabsMargin/TabRow/Tabs" unique_id=2092223721]
+custom_minimum_size = Vector2(110, 44)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+texture = ExtResource("1")
+patch_margin_left = 15
+patch_margin_top = 15
+patch_margin_right = 15
+patch_margin_bottom = 15
+
+[node name="Label" type="Label" parent="VBox/TabsMargin/TabRow/Tabs/Tab4" unique_id=104552216]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 18
+text = "Map"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tab5" type="NinePatchRect" parent="VBox/TabsMargin/TabRow/Tabs" unique_id=2017637221]
+custom_minimum_size = Vector2(110, 44)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+texture = ExtResource("1")
+patch_margin_left = 15
+patch_margin_top = 15
+patch_margin_right = 15
+patch_margin_bottom = 15
+
+[node name="Label" type="Label" parent="VBox/TabsMargin/TabRow/Tabs/Tab5" unique_id=1046422207]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 18
+text = "Options"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spacer" type="Control" parent="VBox/TabsMargin/TabRow" unique_id=1256096811]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="AchievementsButton" type="Button" parent="VBox/TabsMargin/TabRow" unique_id=678148900]
+custom_minimum_size = Vector2(170, 44)
+layout_mode = 2
+size_flags_vertical = 8
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_colors/font_focus_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_colors/font_pressed_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_colors/font_hover_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("sb_normal")
+theme_override_styles/pressed = SubResource("sb_pressed")
+theme_override_styles/hover = SubResource("sb_hover")
+theme_override_styles/hover_pressed = SubResource("sb_pressed")
+theme_override_styles/focus = SubResource("sb_focus")
+toggle_mode = true
+text = "Achievements"
+
+[node name="CloseButton" type="TextureButton" parent="VBox/TabsMargin/TabRow" unique_id=1624998947]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("8")
+texture_pressed = ExtResource("9")
+texture_hover = ExtResource("10")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Panel" type="NinePatchRect" parent="VBox" unique_id=567073002]
+custom_minimum_size = Vector2(820, 470)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("2")
+patch_margin_left = 15
+patch_margin_top = 15
+patch_margin_right = 15
+patch_margin_bottom = 15
+
+[node name="Margin" type="MarginContainer" parent="VBox/Panel" unique_id=46254707]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 39
+theme_override_constants/margin_top = 39
+theme_override_constants/margin_right = 39
+theme_override_constants/margin_bottom = 39
+
+[node name="SkillsPage" type="VBoxContainer" parent="VBox/Panel/Margin" unique_id=1298948507]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Farming" parent="VBox/Panel/Margin/SkillsPage" unique_id=621538387 instance=ExtResource("3")]
+layout_mode = 2
+skill_name = "Farming"
+level = 10
+
+[node name="Mining" parent="VBox/Panel/Margin/SkillsPage" unique_id=309235932 instance=ExtResource("3")]
+layout_mode = 2
+skill_name = "Mining"
+level = 10
+
+[node name="Foraging" parent="VBox/Panel/Margin/SkillsPage" unique_id=679899865 instance=ExtResource("3")]
+layout_mode = 2
+skill_name = "Foraging"
+level = 8
+
+[node name="Fishing" parent="VBox/Panel/Margin/SkillsPage" unique_id=1582378694 instance=ExtResource("3")]
+layout_mode = 2
+skill_name = "Fishing"
+level = 10
+
+[node name="Combat" parent="VBox/Panel/Margin/SkillsPage" unique_id=1621228048 instance=ExtResource("3")]
+layout_mode = 2
+skill_name = "Combat"
+level = 9
+
+[node name="ProfilePage" parent="VBox/Panel/Margin" unique_id=2097848422 instance=ExtResource("4")]
+visible = false
+layout_mode = 2
+
+[node name="AchievementsPage" parent="VBox/Panel/Margin" unique_id=2057649857 instance=ExtResource("5")]
+visible = false
+layout_mode = 2

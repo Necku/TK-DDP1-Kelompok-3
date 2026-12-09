@@ -9,7 +9,6 @@ func _ready():
 	menu_music.bus = "Music"
 	game_music.bus = "Master"
 
-
 func play_menu_music():
 	if current_music == "menu":
 		return
@@ -28,6 +27,7 @@ func play_game_music():
 
 	print("Playing after: ", game_music.playing)
 	current_music = "game"
+	
 #func play_game_music():
 	#if current_music == "game":
 		#return
