@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://bgnh0n62yg2qi"]
 
-[ext_resource type="Texture2D" uid="uid://ck2tlq3uh4q8y" path="res://UI/Assets/tab.png" id="1"]
-[ext_resource type="Texture2D" uid="uid://1lmpj128ap1b" path="res://UI/Assets/panel.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://ck2tlq3uh4q8y" path="res://UI/Test/tab.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://1lmpj128ap1b" path="res://UI/Test/panel.png" id="2"]
 [ext_resource type="PackedScene" path="res://UI/Menu/skill_row.tscn" id="3"]
-[ext_resource type="PackedScene" uid="uid://bofyg0ggt5suu" path="res://UI/Menu/profile_page.tscn" id="4"]
-[ext_resource type="PackedScene" uid="uid://bqogwf5fjlnfk" path="res://UI/Achievements/achievements_page.tscn" id="5"]
-[ext_resource type="Texture2D" uid="uid://de6vxfd2hw4su" path="res://UI/Assets/tab_active.png" id="6"]
-[ext_resource type="Script" uid="uid://cani0y3mj1ldw" path="res://UI/Menu/skills_menu.gd" id="7"]
-[ext_resource type="Texture2D" uid="uid://cit2bvb2pupu" path="res://UI/Assets/close_normal.png" id="8"]
-[ext_resource type="Texture2D" uid="uid://c33d0qipqwfen" path="res://UI/Assets/close_pressed.png" id="9"]
-[ext_resource type="Texture2D" uid="uid://86owltushkip" path="res://UI/Assets/close_hover.png" id="10"]
+[ext_resource type="PackedScene" uid="uid://bofyg0ggt5suu" path="res://UI/Test/profile_page.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://bqogwf5fjlnfk" path="res://UI/Test/achievements_page.tscn" id="5"]
+[ext_resource type="Texture2D" uid="uid://de6vxfd2hw4su" path="res://UI/Test/tab_active.png" id="6"]
+[ext_resource type="Script" uid="uid://cani0y3mj1ldw" path="res://UI/Test/skills_menu.gd" id="7"]
+[ext_resource type="Texture2D" uid="uid://cit2bvb2pupu" path="res://UI/Test/close_normal.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://c33d0qipqwfen" path="res://UI/Test/close_pressed.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://86owltushkip" path="res://UI/Test/close_hover.png" id="10"]
 
 [sub_resource type="StyleBoxTexture" id="sb_normal"]
 texture = ExtResource("1")
@@ -252,6 +252,7 @@ theme_override_constants/margin_right = 39
 theme_override_constants/margin_bottom = 39
 
 [node name="SkillsPage" type="VBoxContainer" parent="VBox/Panel/Margin" unique_id=1298948507]
+visible = false
 layout_mode = 2
 theme_override_constants/separation = 14
 alignment = 1

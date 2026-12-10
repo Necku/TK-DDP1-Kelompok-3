@@ -44,7 +44,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed(OPEN_ACTION):
+	if Input.is_action_just_pressed("open_inventory"):
 		# Typing "i" in the search box must not close the menu.
 		if visible and get_viewport().gui_get_focus_owner() is LineEdit:
 			return

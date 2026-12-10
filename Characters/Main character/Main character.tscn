@@ -1,9 +1,10 @@
-[gd_scene load_steps=4 format=3 uid="uid://c7uo6lxhdjfce"]
+[gd_scene format=3 uid="uid://c7uo6lxhdjfce"]
 
 [ext_resource type="Script" uid="uid://ctb1qj5itq22o" path="res://Characters/Main character/char.gd" id="1_bd725"]
 [ext_resource type="SpriteFrames" uid="uid://cjrg5mr16c11j" path="res://CreateWorld/Alex.tres" id="2_30c71"]
+[ext_resource type="PackedScene" uid="uid://bgnh0n62yg2qi" path="res://UI/Test/skills_menu.tscn" id="3_30c71"]
+[ext_resource type="PackedScene" path="res://UI/open button/open_button.tscn" id="4_tqh0e"]
 
-; Pokémon-style top-down collision: only the feet collide with the world.
 [sub_resource type="RectangleShape2D" id="FeetCollisionShape"]
 size = Vector2(8, 6)
 
@@ -23,9 +24,21 @@ offset = Vector2(0, 0.5)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1309259887]
 zoom = Vector2(4, 4)
+limit_enabled = false
 limit_left = -160
 limit_top = -96
 limit_right = 160
 limit_bottom = 128
-position_smoothing_enabled = true
 position_smoothing_speed = 8.0
+
+[node name="SkillsMenu" parent="." unique_id=2018979844 instance=ExtResource("3_30c71")]
+scale = Vector2(0.215, 0.215)
+start_open = null
+selected_tab = null
+
+[node name="OpenButton" parent="." unique_id=2051736573 instance=ExtResource("4_tqh0e")]
+offset_left = -158.00002
+offset_top = 57.000008
+offset_right = -48.000015
+offset_bottom = 115.00001
+scale = Vector2(0.29, 0.29)
