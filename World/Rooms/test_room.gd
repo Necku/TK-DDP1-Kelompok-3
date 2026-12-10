@@ -3,7 +3,7 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	AudioManager.play_game_music()# Replace with function body.
+	AudioManager.play_game_music()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

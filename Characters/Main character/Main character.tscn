@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://c7uo6lxhdjfce"]
+[gd_scene load_steps=6 format=3 uid="uid://c7uo6lxhdjfce"]
 
 [ext_resource type="Script" uid="uid://ctb1qj5itq22o" path="res://Characters/Main character/char.gd" id="1_bd725"]
 [ext_resource type="SpriteFrames" uid="uid://cjrg5mr16c11j" path="res://CreateWorld/Alex.tres" id="2_30c71"]
@@ -21,7 +21,7 @@ shape = SubResource("CapsuleShape2D_u0on4")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1471178983]
 sprite_frames = ExtResource("2_30c71")
-animation = &"walk_left"
+animation = &"idle_down"
 
 [node name="Camera2D" type="Camera2D" parent="AnimatedSprite2D" unique_id=1309259887]
 position = Vector2(-1.1045711e-13, 2.3164534e-07)

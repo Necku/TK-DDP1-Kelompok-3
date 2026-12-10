@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="TK DDP1"
-run/main_scene="uid://gwjwx1fpsnn3"
+run/main_scene="res://Start/main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [audio]
@@ -20,6 +20,7 @@ buses/default_bus_layout="uid://btog7iu0h618b"
 
 [autoload]
 
+GameManager="*res://GameManager.gd"
 AudioManager="*uid://vm24the6y6ql"
 Global="*uid://c65lty0357qcq"
 

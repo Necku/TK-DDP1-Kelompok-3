@@ -67,10 +67,10 @@ func _on_option_button_item_selected(index: int) -> void:
 
 
 func _on_create_pressed() -> void:
-	Global.player_name = name_input.text
-	Global.university = university_input.text
-	Global.major = major_input.text
-	Global.selected_character = current_character
-	Global.selected_character = $Sprite2D4/OptionButton.selected
+	GameManager.character_name = name_input.text
+	GameManager.university = university_input.text
+	GameManager.major = major_input.text
+	GameManager.character_style = ["Alex", "Adam", "Amelia", "Bob"][current_character]
+	GameManager.character_style = ["Alex", "Adam", "Amelia", "Bob"][$Sprite2D4/OptionButton.selected]
 
 	get_tree().change_scene_to_file("res://World/Main/Main.tscn")# Replace with function body.
