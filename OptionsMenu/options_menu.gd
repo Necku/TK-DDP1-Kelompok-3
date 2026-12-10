@@ -33,12 +33,6 @@ func _on_volume_value_changed(value: float) -> void:
 
 
 func _on_option_button_item_selected(index: int) -> void:
-	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 	Global.display_ratio = index
-	match index:
-		0:
-			DisplayServer.window_set_size(Vector2i(1280, 720))
-		1:
-			DisplayServer.window_set_size(Vector2i(1600, 900))
-		2:
-			DisplayServer.window_set_size(Vector2i(1920, 1080))
+	var sizes := [Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080)]
+	GameManager.apply_window_size(sizes[clampi(index, 0, sizes.size() - 1)])

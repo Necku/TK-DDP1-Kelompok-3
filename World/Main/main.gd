@@ -611,8 +611,7 @@ func _on_music_volume_changed(value: float) -> void:
 func _on_display_ratio_selected(index: int) -> void:
 	Global.display_ratio = index
 	var sizes := [Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(1920, 1080)]
-	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
-	DisplayServer.window_set_size(sizes[clampi(index, 0, sizes.size() - 1)])
+	GameManager.apply_window_size(sizes[clampi(index, 0, sizes.size() - 1)])
 
 func _check_calendar_notifications() -> void:
 	if academic_event_active or not is_instance_valid(warning_panel):

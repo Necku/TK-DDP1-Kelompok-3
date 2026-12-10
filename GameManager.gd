@@ -437,6 +437,16 @@ func dev_end_semester() -> void:
 	semester_finished.emit()
 	state_changed.emit()
 
+## Resizes the game window. When the game runs embedded in the Godot editor's
+## Game tab the window cannot be resized ("Embedded window can't be resized"),
+## so the request is skipped there; it works in a normal window or an export.
+func apply_window_size(size: Vector2i) -> bool:
+	if Engine.has_method("is_embedded_in_editor") and Engine.is_embedded_in_editor():
+		return false
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	DisplayServer.window_set_size(size)
+	return true
+
 func set_clock_paused(paused: bool) -> void:
 	clock_paused = paused
 

@@ -1,9 +1,10 @@
-[gd_scene format=3 uid="uid://gwjwx1fpsnn3"]
+[gd_scene load_steps=9 format=3 uid="uid://gwjwx1fpsnn3"]
 
 [ext_resource type="PackedScene" uid="uid://dvi43ch0l06mj" path="res://World/Rooms/test room.tscn" id="2_axnge"]
 [ext_resource type="PackedScene" uid="uid://c7uo6lxhdjfce" path="res://Characters/Main character/Main character.tscn" id="4_t770s"]
-[ext_resource type="Script" uid="uid://dgfmqrv0lslug" path="res://World/Main/main.gd" id="5_gameplay"]
-[ext_resource type="Script" uid="uid://c37w47nsfvkft" path="res://World/Rooms/bedroom_interactable.gd" id="6_interactable"]
+[ext_resource type="Script" path="res://World/Main/main.gd" id="5_gameplay"]
+[ext_resource type="Script" path="res://World/Rooms/bedroom_interactable.gd" id="6_interactable"]
+
 
 [sub_resource type="RectangleShape2D" id="RectangleShape_bed"]
 size = Vector2(52, 42)
@@ -21,39 +22,45 @@ size = Vector2(42, 24)
 y_sort_enabled = true
 script = ExtResource("5_gameplay")
 
-[node name="Test" parent="." unique_id=2023219088 instance=ExtResource("2_axnge")]
+[node name="Test" parent="." instance=ExtResource("2_axnge")]
+position = Vector2(0, 0)
 z_index = -1
 z_as_relative = false
 
-[node name="Char" parent="." unique_id=1092149676 instance=ExtResource("4_t770s")]
+[node name="Char" parent="." instance=ExtResource("4_t770s")]
 position = Vector2(0, 72)
 
-[node name="BedPlaceholder" type="Area2D" parent="." unique_id=1188565642]
+[node name="BedPlaceholder" type="Area2D" parent="."]
 position = Vector2(-100, 44)
 script = ExtResource("6_interactable")
+interaction_type = "Bed"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BedPlaceholder" unique_id=1508505559]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BedPlaceholder"]
 shape = SubResource("RectangleShape_bed")
 
-[node name="ComputerPlaceholder" type="Area2D" parent="." unique_id=1756441773]
+[node name="ComputerPlaceholder" type="Area2D" parent="."]
 position = Vector2(24, -44)
 script = ExtResource("6_interactable")
 interaction_type = "Computer"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ComputerPlaceholder" unique_id=1481050433]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ComputerPlaceholder"]
 shape = SubResource("RectangleShape_computer")
 
-[node name="DoorPlaceholder" type="Area2D" parent="." unique_id=1727889173]
+[node name="DoorPlaceholder" type="Area2D" parent="."]
 position = Vector2(0, 112)
 script = ExtResource("6_interactable")
 interaction_type = "Door"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorPlaceholder" unique_id=529986493]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorPlaceholder"]
 shape = SubResource("RectangleShape_door")
 
-[node name="BedSolid" type="StaticBody2D" parent="." unique_id=1605937483]
-position = Vector2(-100, 44)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BedSolid" unique_id=1206143975]
+
+[node name="BedSolid" type="StaticBody2D" parent="."]
+position = Vector2(-100, 44)
+collision_layer = 1
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BedSolid"]
 position = Vector2(0, 2)
 shape = SubResource("RectangleShape_bed_solid")
