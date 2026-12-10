@@ -1,13 +1,9 @@
 [gd_scene format=3 uid="uid://c7uo6lxhdjfce"]
 
 [ext_resource type="Script" uid="uid://ctb1qj5itq22o" path="res://Characters/Main character/char.gd" id="1_bd725"]
-<<<<<<< HEAD
 [ext_resource type="SpriteFrames" uid="uid://cjrg5mr16c11j" path="res://CreateWorld/Alex.tres" id="2_30c71"]
 [ext_resource type="PackedScene" uid="uid://bgnh0n62yg2qi" path="res://UI/Test/skills_menu.tscn" id="3_30c71"]
 [ext_resource type="PackedScene" path="res://UI/open button/open_button.tscn" id="4_tqh0e"]
-=======
-[ext_resource type="SpriteFrames" uid="uid://cjrg5mr16c11j" path="res://Characters/Main character/Alex.tres" id="2_30c71"]
->>>>>>> 6ea7e85c296c59b24d7c57c4cde865982f6574bb
 
 [sub_resource type="RectangleShape2D" id="FeetCollisionShape"]
 size = Vector2(8, 6)
@@ -37,8 +33,6 @@ position_smoothing_speed = 8.0
 
 [node name="SkillsMenu" parent="." unique_id=2018979844 instance=ExtResource("3_30c71")]
 scale = Vector2(0.215, 0.215)
-start_open = null
-selected_tab = null
 
 [node name="OpenButton" parent="." unique_id=2051736573 instance=ExtResource("4_tqh0e")]
 offset_left = -158.00002
