@@ -81,7 +81,7 @@ Buttons: **Apply**, **Apply & close**, **Show ending** (applies the values, then
 - `Characters/Main character/` — player scene, movement, camera.
 - `Setup/setup_flow.gd` — character, subjects and schedule setup.
 - `LoadGame/`, `Start/`, `OptionsMenu/` — save-slot picker, main menu, standalone options screen.
-- `CreateWorld/` — legacy character-creation scene (not used by the current flow; its sprite frames are shared).
+- `Characters/Main character/Alex.tres` — shared player sprite frames (the setup flow re-points them to the chosen character sheet).
 
 ## Known limitations
 - Furniture is always drawn behind the player; true front/behind occlusion needs the decor layer split and y-sort origins set in the editor.

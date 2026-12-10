@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://c7uo6lxhdjfce"]
 
 [ext_resource type="Script" uid="uid://ctb1qj5itq22o" path="res://Characters/Main character/char.gd" id="1_bd725"]
-[ext_resource type="SpriteFrames" uid="uid://cjrg5mr16c11j" path="res://CreateWorld/Alex.tres" id="2_30c71"]
+[ext_resource type="SpriteFrames" uid="uid://cjrg5mr16c11j" path="res://Characters/Main character/Alex.tres" id="2_30c71"]
 
 ; Pokémon-style top-down collision: only the feet collide with the world.
 [sub_resource type="RectangleShape2D" id="FeetCollisionShape"]

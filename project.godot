@@ -8,11 +8,6 @@
 
 config_version=5
 
-[autoload]
-GameManager="*res://GameManager.gd"
-AudioManager="*uid://vm24the6y6ql"
-Global="*uid://c65lty0357qcq"
-
 [application]
 
 config/name="TK DDP1"
@@ -23,6 +18,11 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 
 buses/default_bus_layout="uid://btog7iu0h618b"
 
+[autoload]
+
+GameManager="*res://GameManager.gd"
+AudioManager="*uid://vm24the6y6ql"
+Global="*uid://c65lty0357qcq"
 
 [display]
 
@@ -31,7 +31,6 @@ window/size/viewport_height=720
 window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
-window/stretch/aspect="keep"
 
 [input]
 
@@ -67,9 +66,9 @@ md={
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
-2d/snap/snap_2d_transforms_to_pixel=true
-2d/snap/snap_2d_vertices_to_pixel=true
-environment/defaults/default_clear_color=Color(0.09, 0.07, 0.07, 1)
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.09, 0.07, 0.07, 1)
+2d/snap/snap_2d_transforms_to_pixel=true
+2d/snap/snap_2d_vertices_to_pixel=true
