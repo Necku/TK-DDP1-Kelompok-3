@@ -1,9 +1,16 @@
 extends Control
 
 const FONT = preload("res://Start/Orange Kid.otf")
-const PANEL_TEXTURE = preload("res://UI/Test/panel.png")
+const PANEL_TEXTURE = preload("res://UI/Assets/panel.png")
+
+var pending_delete_slot := 0
+var delete_confirmation: ConfirmationDialog
 
 func _ready() -> void:
+	delete_confirmation = ConfirmationDialog.new()
+	delete_confirmation.title = "Delete Save"
+	delete_confirmation.confirmed.connect(_confirm_delete_slot)
+	add_child(delete_confirmation)
 	_build_screen()
 
 func _panel_style() -> StyleBoxTexture:
@@ -70,13 +77,19 @@ func _build_screen() -> void:
 
 		var actions := HBoxContainer.new()
 		actions.alignment = BoxContainer.ALIGNMENT_CENTER
+		actions.add_theme_constant_override("separation", 6)
+		var has_save: bool = bool(info.get("exists", false))
 		var load_button := _button("Load", func(): _load_slot(slot))
-		load_button.custom_minimum_size.x = 130
-		load_button.disabled = not info.get("exists", false)
+		load_button.custom_minimum_size = Vector2(105, 48)
+		load_button.disabled = not has_save
 		actions.add_child(load_button)
 		var new_button := _button("New Game", func(): _new_slot(slot))
-		new_button.custom_minimum_size.x = 150
+		new_button.custom_minimum_size = Vector2(125, 48)
 		actions.add_child(new_button)
+		var delete_button := _button("Delete", func(): _ask_delete_slot(slot))
+		delete_button.custom_minimum_size = Vector2(105, 48)
+		delete_button.disabled = not has_save
+		actions.add_child(delete_button)
 		slot_box.add_child(actions)
 		box.add_child(slot_box)
 
@@ -96,3 +109,28 @@ func _new_slot(slot: int) -> void:
 func _load_slot(slot: int) -> void:
 	if GameManager.load_slot(slot):
 		get_tree().change_scene_to_file("res://World/Main/Main.tscn")
+
+func _ask_delete_slot(slot: int) -> void:
+	if slot < 1 or slot > 3:
+		return
+	var info := GameManager.get_slot_summary(slot)
+	if not bool(info.get("exists", false)):
+		return
+	pending_delete_slot = slot
+	var save_name := str(info.get("character_name", "Player"))
+	delete_confirmation.dialog_text = "Delete the save for %s in Slot %d? This cannot be undone." % [save_name, slot]
+	delete_confirmation.ok_button_text = "Yes, Delete"
+	delete_confirmation.cancel_button_text = "Cancel"
+	delete_confirmation.popup_centered(Vector2i(480, 180))
+
+func _confirm_delete_slot() -> void:
+	if pending_delete_slot < 1 or pending_delete_slot > 3:
+		return
+	var deleted := GameManager.delete_slot(pending_delete_slot)
+	pending_delete_slot = 0
+	if deleted:
+		get_tree().reload_current_scene()
+	else:
+		delete_confirmation.dialog_text = "The save could not be deleted. Please try again."
+		delete_confirmation.ok_button_text = "OK"
+		delete_confirmation.popup_centered(Vector2i(420, 150))

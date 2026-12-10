@@ -2920,10 +2920,7 @@ sources/4 = SubResource("TileSetAtlasSource_26xh5")
 [node name="Test" type="Node2D" unique_id=735765866]
 script = ExtResource("1_26xh5")
 
-[node name="TileMap" type="TileMap" parent="." unique_id=87675826]
-tile_set = SubResource("TileSet_akhts")
-format = 2
-layer_0/name = "Layer1"
+[node name="TileMap" type="Node2D" parent="." unique_id=87675826]
 
 [node name="Layer0" type="TileMapLayer" parent="TileMap" unique_id=2026494790]
 use_parent_material = true

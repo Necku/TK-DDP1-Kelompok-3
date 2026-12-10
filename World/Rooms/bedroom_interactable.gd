@@ -1,5 +1,7 @@
 extends Area2D
-## Visible placeholder prop and proximity target for bedroom interactions.
+## Proximity target for bedroom interactions. The bed and door have no art in
+## the room tileset yet, so they are drawn as placeholders. The computer uses
+## the room's existing desk, so only a small monitor is drawn on top of it.
 @export_enum("Bed", "Computer", "Door") var interaction_type: String = "Bed"
 
 func _ready() -> void:
@@ -9,7 +11,6 @@ func _ready() -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	# Temporary pixel-art placeholders; replace the drawing with sprites when assets exist.
 	match interaction_type:
 		"Bed":
 			draw_rect(Rect2(-22, -13, 44, 30), Color("5a2d1c"))
@@ -18,10 +19,10 @@ func _draw() -> void:
 			draw_rect(Rect2(-2, -8, 19, 19), Color("9e4b35"))
 			draw_rect(Rect2(-22, 13, 44, 3), Color("32180f"))
 		"Computer":
-			draw_rect(Rect2(-23, -12, 46, 25), Color("68432b"))
-			draw_rect(Rect2(-10, -19, 20, 15), Color("302b35"))
-			draw_rect(Rect2(-8, -17, 16, 10), Color("79b9b0"))
-			draw_rect(Rect2(-7, 5, 14, 4), Color("d7b77c"))
+			# Monitor + keyboard resting on the desk art.
+			draw_rect(Rect2(-9, -15, 18, 13), Color("302b35"))
+			draw_rect(Rect2(-7, -13, 14, 9), Color("79b9b0"))
+			draw_rect(Rect2(-6, 1, 12, 3), Color("d7b77c"))
 		"Door":
 			draw_rect(Rect2(-18, -5, 36, 22), Color("60351e"))
 			draw_rect(Rect2(-15, -5, 30, 20), Color("b9783c"))

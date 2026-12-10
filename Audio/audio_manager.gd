@@ -9,7 +9,6 @@ func _ready():
 	menu_music.bus = "Music"
 	game_music.bus = "Music"
 
-
 func play_menu_music():
 	if current_music == "menu":
 		return

@@ -1,0 +1,287 @@
+[gd_scene format=3 uid="uid://bofyg0ggt5suu"]
+
+[ext_resource type="PackedScene" path="res://UI/Menu/stat_bar.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://UI/Menu/status_row.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://cqfryd1155t1m" path="res://UI/Assets/plate.png" id="3"]
+[ext_resource type="Script" uid="uid://dy0e3qquunxv8" path="res://UI/Menu/profile_page.gd" id="4"]
+[ext_resource type="Texture2D" uid="uid://c8owsahlawetb" path="res://UI/Assets/portrait_placeholder.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://cnd5cg7s0qtda" path="res://UI/Assets/frame.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://bjarufrmcuf81" path="res://UI/Assets/coin.png" id="7"]
+
+[node name="ProfilePage" type="HBoxContainer" unique_id=309039151]
+theme_override_constants/separation = 24
+script = ExtResource("4")
+portrait = ExtResource("5")
+
+[node name="Left" type="VBoxContainer" parent="." unique_id=517238089]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PortraitFrame" type="NinePatchRect" parent="Left" unique_id=1266487496]
+custom_minimum_size = Vector2(220, 170)
+layout_mode = 2
+texture = ExtResource("6")
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+
+[node name="Portrait" type="TextureRect" parent="Left/PortraitFrame" unique_id=885016988]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = 9.0
+offset_right = -9.0
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="NamePlate" type="NinePatchRect" parent="Left" unique_id=876168718]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+texture = ExtResource("3")
+patch_margin_left = 9
+patch_margin_top = 9
+patch_margin_right = 9
+patch_margin_bottom = 9
+
+[node name="NameLabel" type="Label" parent="Left/NamePlate" unique_id=757857588]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 24
+text = "Player_name"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Info" type="VBoxContainer" parent="Left" unique_id=1016376922]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="UniversityLine" type="HBoxContainer" parent="Left/Info" unique_id=269106249]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="Left/Info/UniversityLine" unique_id=1075690916]
+visible = false
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Left/Info/UniversityLine" unique_id=1970662629]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 20
+text = "Universitty"
+vertical_alignment = 1
+
+[node name="MajorLine" type="HBoxContainer" parent="Left/Info" unique_id=755411337]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="Left/Info/MajorLine" unique_id=341973310]
+visible = false
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Left/Info/MajorLine" unique_id=1826640550]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 20
+text = "Major"
+vertical_alignment = 1
+
+[node name="SemesterLine" type="HBoxContainer" parent="Left/Info" unique_id=1372146425]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="Left/Info/SemesterLine" unique_id=543877853]
+visible = false
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Left/Info/SemesterLine" unique_id=283192774]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 20
+text = "semester x"
+vertical_alignment = 1
+
+[node name="YearLine" type="HBoxContainer" parent="Left/Info" unique_id=468989407]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="Left/Info/YearLine" unique_id=1588912760]
+visible = false
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Left/Info/YearLine" unique_id=704770762]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 20
+text = "Year x"
+vertical_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="." unique_id=1053290048]
+custom_minimum_size = Vector2(3, 0)
+layout_mode = 2
+size_flags_vertical = 3
+color = Color(0.78, 0.42, 0.12, 1)
+
+[node name="Right" type="VBoxContainer" parent="." unique_id=1712703282]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="TopRow" type="HBoxContainer" parent="Right" unique_id=1682008188]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LevelLabel" type="Label" parent="Right/TopRow" unique_id=1462874528]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 40
+text = "Level 12"
+vertical_alignment = 1
+
+[node name="MoneyBox" type="NinePatchRect" parent="Right/TopRow" unique_id=1225045609]
+custom_minimum_size = Vector2(210, 52)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("3")
+patch_margin_left = 9
+patch_margin_top = 9
+patch_margin_right = 9
+patch_margin_bottom = 9
+
+[node name="MoneyMargin" type="MarginContainer" parent="Right/TopRow/MoneyBox" unique_id=2019421700]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 4
+
+[node name="MoneyRow" type="HBoxContainer" parent="Right/TopRow/MoneyBox/MoneyMargin" unique_id=13461432]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Coin" type="TextureRect" parent="Right/TopRow/MoneyBox/MoneyMargin/MoneyRow" unique_id=1999532254]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MoneyLabel" type="Label" parent="Right/TopRow/MoneyBox/MoneyMargin/MoneyRow" unique_id=1153017949]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 24
+text = "12,540"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ExpRow" type="HBoxContainer" parent="Right" unique_id=448998641]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ExpLabel" type="Label" parent="Right/ExpRow" unique_id=1490568547]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 22
+text = "EXP"
+vertical_alignment = 1
+
+[node name="ExpBar" parent="Right/ExpRow" unique_id=248915471 instance=ExtResource("1")]
+custom_minimum_size = Vector2(0, 34)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 3420.0
+max_value = 4800.0
+fill_color = Color(0.62, 0.3, 0.95, 1)
+show_text = true
+override_text = "3,420 / 4,800"
+
+[node name="StatusHeader" type="HBoxContainer" parent="Right" unique_id=1030062979]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HeaderPlate" type="NinePatchRect" parent="Right/StatusHeader" unique_id=1519437392]
+custom_minimum_size = Vector2(150, 40)
+layout_mode = 2
+texture = ExtResource("3")
+patch_margin_left = 9
+patch_margin_top = 9
+patch_margin_right = 9
+patch_margin_bottom = 9
+
+[node name="Label" type="Label" parent="Right/StatusHeader/HeaderPlate" unique_id=1744745895]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.34, 0.09, 0.05, 1)
+theme_override_font_sizes/font_size = 22
+text = "Status"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HeaderLine" type="ColorRect" parent="Right/StatusHeader" unique_id=95547684]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+color = Color(0.78, 0.42, 0.12, 1)
+
+[node name="StatusRows" type="VBoxContainer" parent="Right" unique_id=1355159164]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Energy" parent="Right/StatusRows" unique_id=215778657 instance=ExtResource("2")]
+layout_mode = 2
+value = 85.0
+
+[node name="Hunger" parent="Right/StatusRows" unique_id=426112098 instance=ExtResource("2")]
+layout_mode = 2
+status_name = "Hunger"
+value = 72.0
+bar_color = Color(0.98, 0.78, 0.1, 1)
+
+[node name="Stress" parent="Right/StatusRows" unique_id=624603282 instance=ExtResource("2")]
+layout_mode = 2
+status_name = "Stress"
+value = 30.0
+bar_color = Color(0.9, 0.25, 0.25, 1)

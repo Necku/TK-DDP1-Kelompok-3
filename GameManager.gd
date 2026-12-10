@@ -6,6 +6,9 @@ signal semester_finished
 
 const SAVE_PATH := "user://pacil_save.json" # Legacy single-slot path.
 const REAL_SECONDS_PER_GAME_MINUTE := 1.0
+const CHECK_IN_MINUTES := 30
+const MAX_EATS_PER_DAY := 5
+const MAX_GAMES_PER_DAY := 3
 const SEMESTER_WEEKS := 16
 const SUBJECT_COUNT := 4
 
@@ -44,6 +47,14 @@ var assignment_due_week: Array[int] = [2, 2, 2, 2]
 var grade_history: Array[Dictionary] = []
 var assignment_tasks: Array[Dictionary] = []
 var class_schedule: Array[Dictionary] = []
+
+func _ready() -> void:
+	# Let E activate the focused UI control (same as Enter) so menus can be
+	# driven entirely from the keyboard.
+	var accept_key := InputEventKey.new()
+	accept_key.physical_keycode = KEY_E
+	if not InputMap.action_has_event("ui_accept", accept_key):
+		InputMap.action_add_event("ui_accept", accept_key)
 
 func _process(delta: float) -> void:
 	if semester_done or not clock_enabled or clock_paused:
@@ -253,8 +264,8 @@ func _add_knowledge(index: int, points: int) -> void:
 func rest(kind: String) -> void:
 	match kind:
 		"eat":
-			if eating_uses_today >= 5:
-				activity_message = "You have already eaten 5 times today."
+			if eating_uses_today >= MAX_EATS_PER_DAY:
+				activity_message = "You have already eaten %d times today." % MAX_EATS_PER_DAY
 				state_changed.emit()
 				return
 			eating_uses_today += 1
@@ -285,6 +296,15 @@ func _reset_daily_counters() -> void:
 	slept_today = false
 
 
+func ensure_class_schedule() -> void:
+	# Calendar and class interactions share this schedule. Restore the standard
+	# timetable if a legacy or partially written save contains an empty array.
+	if class_schedule.is_empty():
+		_build_default_schedule()
+
+func reset_class_schedule() -> void:
+	_build_default_schedule()
+
 func _build_default_schedule() -> void:
 	class_schedule = [
 		{"subject":0, "day":1, "hour":8, "duration":2},
@@ -310,7 +330,11 @@ func get_due_schedule_events() -> Array[Dictionary]:
 	if day > 5:
 		return due
 	for session in class_schedule:
-		if int(session.day) != day or minute_of_day != int(session.hour) * 60 - 30:
+		# Check-in is open from 30 minutes before the start until the start
+		# itself. (An exact-minute match lasted one real second and was skipped
+		# by any activity that advanced the clock past it.)
+		var start_minute := int(session.hour) * 60
+		if int(session.day) != day or minute_of_day < start_minute - CHECK_IN_MINUTES or minute_of_day > start_minute:
 			continue
 		var subject_index := int(session.subject)
 		var duration := int(session.duration)
@@ -374,6 +398,45 @@ func has_any_assignment() -> bool:
 func has_assignment_for_subject(subject_index: int) -> bool:
 	return _has_assignment_for_subject(subject_index)
 
+## --- Developer helpers (used by the in-game dev menu, key 3) ---
+func dev_apply_state(kp: Array, assignment: Array, quiz: Array, midterm: Array, final_exam: Array, new_week: int, new_day: int, new_hour: int, new_mood: int) -> void:
+	for i in SUBJECT_COUNT:
+		knowledge[i] = maxi(0, int(kp[i]))
+		assignment_grades[i] = clampf(float(assignment[i]), 0.0, 100.0)
+		quiz_grades[i] = clampf(float(quiz[i]), 0.0, 100.0)
+		midterm_grades[i] = clampf(float(midterm[i]), 0.0, 100.0)
+		final_grades[i] = clampf(float(final_exam[i]), 0.0, 100.0)
+	week = clampi(new_week, 1, SEMESTER_WEEKS)
+	day = clampi(new_day, 1, 7)
+	minute_of_day = clampi(new_hour, 0, 23) * 60
+	mood = clampi(new_mood, 0, 100)
+	_sync_assignments_to_week()
+	state_changed.emit()
+
+func _sync_assignments_to_week() -> void:
+	# Jumping forward in time must still leave the assignments that would have
+	# been released on the way (odd weeks up to the current week).
+	var release_week := 1
+	while release_week <= mini(week, 15):
+		for i in SUBJECT_COUNT:
+			var exists := false
+			for task in assignment_tasks:
+				if int(task.subject) == i and int(task.release_week) == release_week:
+					exists = true
+					break
+			if not exists:
+				assignment_tasks.append({"subject":i, "release_week":release_week, "due_week":mini(16, release_week + 1), "completed":false, "grade":0.0, "completed_week":0})
+		release_week += 2
+	for i in SUBJECT_COUNT:
+		assignment_done[i] = not _has_assignment_for_subject(i)
+
+func dev_end_semester() -> void:
+	week = SEMESTER_WEEKS
+	semester_done = true
+	clock_paused = true
+	semester_finished.emit()
+	state_changed.emit()
+
 func set_clock_paused(paused: bool) -> void:
 	clock_paused = paused
 
@@ -434,6 +497,20 @@ func _make_save_data() -> Dictionary:
 		"assignment_due_week": assignment_due_week, "grade_history": grade_history,
 		"class_schedule": class_schedule, "assignment_tasks": assignment_tasks
 	}
+
+func delete_slot(slot: int) -> bool:
+	# Only the three supported save slots may be deleted.
+	if slot < 1 or slot > 3:
+		return false
+	var path := _slot_path(slot)
+	if not FileAccess.file_exists(path):
+		return false
+	var absolute_path := ProjectSettings.globalize_path(path)
+	var error := DirAccess.remove_absolute(absolute_path)
+	if error != OK:
+		push_error("Could not delete save slot %d (error %d)." % [slot, error])
+		return false
+	return true
 
 func save_slot() -> bool:
 	var file := FileAccess.open(_slot_path(selected_slot), FileAccess.WRITE)

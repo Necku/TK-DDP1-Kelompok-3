@@ -1,7 +1,7 @@
 extends Control
 
 const FONT = preload("res://Start/Orange Kid.otf")
-const PANEL_TEXTURE = preload("res://UI/Test/panel.png")
+const PANEL_TEXTURE = preload("res://UI/Assets/panel.png")
 
 var stage := 0
 var character_name: LineEdit
@@ -153,6 +153,9 @@ func _start_day() -> void:
 
 func _build_schedule_stage() -> void:
 	stage = 2
+	# Start from the standard timetable, not whatever schedule is still in memory
+	# from a previously loaded save (or an empty one on a fresh launch).
+	GameManager.reset_class_schedule()
 	var box := _make_layout("SET YOUR CLASS SCHEDULE", "Each subject needs two 2-hour classes and one 1-hour class. Start times: 08:00–17:00.")
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -207,6 +210,9 @@ func _build_schedule_stage() -> void:
 func _finish_setup() -> void:
 	var chosen: Array[Dictionary] = []
 	var occupied: Dictionary = {}
+	# Midterm/final replace each 1-hour session with a 2-hour exam, so two
+	# 1-hour sessions on the same day must start at least 2 hours apart.
+	var exam_occupied: Dictionary = {}
 	for i in range(schedule_day_pickers.size()):
 		var day_number := schedule_day_pickers[i].selected + 1
 		var hour := int(schedule_hour_pickers[i].get_selected_id())
@@ -217,6 +223,13 @@ func _finish_setup() -> void:
 				status_label.text = "Two classes overlap. Please choose different times."
 				return
 			occupied[key] = true
+		if duration == 1:
+			for minute in range(hour * 60, (hour + 2) * 60, 30):
+				var exam_key := "%d:%d" % [day_number, minute]
+				if exam_occupied.has(exam_key):
+					status_label.text = "Exams last 2 hours: keep 1-hour classes at least 2 hours apart on the same day."
+					return
+				exam_occupied[exam_key] = true
 		chosen.append({"subject":schedule_subjects[i], "day":day_number, "hour":hour, "duration":duration})
 	GameManager.new_game(pending_subjects)
 	GameManager.class_schedule = chosen
