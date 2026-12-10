@@ -1,11 +1,10 @@
-# TK DDP1 — Pacil
+# TK DDP1 — Pacil Simulator (PaSim)
 
-A top-down semester simulator built in Godot 4.7 (GL Compatibility). You play a student living in one bedroom for a 16-week semester: attend classes, study, do assignments, take quizzes and exams, and keep your mood up. At the end your IPK decides the ending.
+In PaSim, you are a student just starting a semester. Set 4 subjects and your class schedules, and do your best to get the highest IPK!
+Juggle through classes and assignments to get Knowledge Points for quizzes and exams, while also keeping your mood up so that you don't get burned out.
+You can be responsible and study during your free time, or game, eat, or sleep to restore mood, but be mindful. If you're not careful, you might just miss your class, quiz, or even your exams.
 
-## Running the project
-1. Open `project.godot` in Godot 4.7.
-2. Press Play (main scene: `Start/main_menu.tscn`).
-3. Display is 1280x720 (16:9), stretched with `canvas_items` / `keep` aspect. The in-game Options page offers 1280x720, 1600x900 and 1920x1080.
+This game features a real-time timer everytime you choose to self study, do assignments, and play games. The purpose of this is that it encourages the player to actually do the activities that they choose to do in-game in real life. Hopefully, this makes these activities more enjoyable.
 
 ## Controls
 | Key | Action |
@@ -16,10 +15,8 @@ A top-down semester simulator built in Godot 4.7 (GL Compatibility). You play a 
 | Esc (or right mouse button) | Open/close the Student menu; closes an open interaction menu |
 | 3 | Developer menu (see below) |
 
-Menus are fully usable from the keyboard. While any menu, session or event panel is open the in-game clock is paused and the player cannot move.
-
 ## Game flow
-1. **Main menu** — Start, Options, Exit.
+1. **Main menu** — Start, Options, Exit
 2. **Save slots** — three independent slots (`user://pacil_slot_1.json` ... `_3.json`). Each slot can be **Loaded**, started as a **New Game** (overwrites the slot) or **Deleted** (with confirmation).
 3. **Character creation** — pick Alex, Adam, Amelia or Bob and enter a name.
 4. **Subjects** — enter exactly four subjects.
@@ -28,7 +25,7 @@ Menus are fully usable from the keyboard. While any menu, session or event panel
 7. **Semester** — 16 weeks, 7 days per week, 1 real second = 1 in-game minute. Weekends have no classes.
 8. **Ending** — when week 16 ends the ending panel shows your final IPK and the ending tier, then returns to the main menu.
 
-## The bedroom
+## The Bedroom
 - **Bed** — sleep (+50 mood, 6 hours). Once per day; the menu warns if sleeping would overlap a scheduled class or exam.
 - **Computer** (the desk) — three sections:
   - **Study**: choose subject and duration (10 min, 30 min, 1 h, 2 h).
@@ -82,8 +79,3 @@ Buttons: **Apply**, **Apply & close**, **Show ending** (applies the values, then
 - `Setup/setup_flow.gd` — character, subjects and schedule setup.
 - `LoadGame/`, `Start/`, `OptionsMenu/` — save-slot picker, main menu, standalone options screen.
 - `Characters/Main character/Alex.tres` — shared player sprite frames (the setup flow re-points them to the chosen character sheet).
-
-## Known limitations
-- Furniture is always drawn behind the player; true front/behind occlusion needs the decor layer split and y-sort origins set in the editor.
-- The bed and door are placeholder drawings (no art in the tileset); the computer reuses the desk.
-- Study/assignment sessions do not switch to a first-person computer screen, and there is no "Other" subject option.
